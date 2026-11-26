@@ -149,6 +149,19 @@ export default class CustomCommands extends Plugin {
 
     this.registerDomEvent(document, 'keydown', this.#keydownListener.bind(this));
 
+    // stop Cmd+C / Cmd+X from copying or cutting the whole line when nothing is selected
+    const blockEmptyLineCopy = (evt: ClipboardEvent) => {
+      if (!(evt.target as HTMLElement | null)?.closest?.('.cm-editor'))
+        return;
+      const editor = this.app.workspace.activeEditor?.editor;
+      if (!editor || editor.somethingSelected())
+        return;
+      evt.preventDefault();
+      evt.stopImmediatePropagation();
+    };
+    this.registerDomEvent(document, 'copy', blockEmptyLineCopy, { capture: true });
+    this.registerDomEvent(document, 'cut', blockEmptyLineCopy, { capture: true });
+
     // keybindings inside the separate settings window (its own document/realm)
     const settingsKeydown = this.#settingsKeydown.bind(this);
     const onSettingsWindow = async (_e: any, win: any) => {
