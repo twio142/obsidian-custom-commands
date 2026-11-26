@@ -116,7 +116,9 @@ export default class CustomCommands extends Plugin {
         if (oldPath === 'Untitled.md' && file.stat.size === 10) {
           const title = file.basename.replace(/^./, c => c.toUpperCase());
           this.app.vault.process(file, data =>
-            data.trim() === '# Untitled' ? `# ${title}\n` : data);
+            data.trim() === '# Untitled'
+              ? `# ${title}\n`
+              : data);
         }
       }),
     );
@@ -171,7 +173,9 @@ export default class CustomCommands extends Plugin {
         // wait for Obsidian to populate app.setting.win for this window
         sw = await sleepUntil(() => {
           const s = (this.app as any).setting?.win;
-          return s?.electronWindow?.webContents?.id === id ? s : null;
+          return s?.electronWindow?.webContents?.id === id
+            ? s
+            : null;
         }, 3000);
       } catch {
         return; // not the settings window
@@ -437,10 +441,14 @@ export default class CustomCommands extends Plugin {
       // look up the DOM at the editor cursor, not the window selection,
       // which can point elsewhere (e.g. when run from vim's command line)
       const { node: domNode } = (editor as any).cm.domAtPos(editor.posToOffset(cursor));
-      const el = domNode.nodeType === Node.TEXT_NODE ? domNode.parentElement : domNode;
+      const el = domNode.nodeType === Node.TEXT_NODE
+        ? domNode.parentElement
+        : domNode;
       const node = el?.closest(`.cm-${style}`);
       if (node) {
-        const range: any[] = [span(node)];
+        const range: any[] = [
+          span(node),
+        ];
         if (style === 'comment') {
           positions.push(
             editor.offsetToPos(span(node).posAtStart),
@@ -602,7 +610,9 @@ export default class CustomCommands extends Plugin {
   toggleHeading(editor: Editor, level?: number) {
     const line = editor.getLine(editor.getCursor().line);
     (editor as any).setHeading(
-      !level || new RegExp(`^#{${level}} `).test(line) ? 0 : level,
+      !level || new RegExp(`^#{${level}} `).test(line)
+        ? 0
+        : level,
     );
   }
 
@@ -654,7 +664,9 @@ export default class CustomCommands extends Plugin {
       ranges.push(EditorSelection.range(found, found + query.length));
     view.dispatch({
       // the new match becomes the main selection, so the next run continues from it
-      selection: EditorSelection.create(ranges, found !== -1 ? ranges.length - 1 : mainIndex),
+      selection: EditorSelection.create(ranges, found !== -1
+        ? ranges.length - 1
+        : mainIndex),
       scrollIntoView: true,
     });
   }
@@ -819,7 +831,9 @@ export default class CustomCommands extends Plugin {
       if (!currentLine)
         return;
       const line = currentLine as HTMLElement;
-      const idt: (HTMLElement | null)[] = [line.querySelector(selector)];
+      const idt: (HTMLElement | null)[] = [
+        line.querySelector(selector),
+      ];
       let nextLine = line.previousElementSibling as HTMLElement;
       while (nextLine && nextLine.querySelector(selector)) {
         idt.push(nextLine.querySelector(selector));
@@ -831,7 +845,9 @@ export default class CustomCommands extends Plugin {
         nextLine = nextLine.nextElementSibling as HTMLElement;
       }
       idt.forEach(i =>
-        i?.classList[event.type === 'mouseover' ? 'add' : 'remove']('cm-active-indent'),
+        i?.classList[event.type === 'mouseover'
+          ? 'add'
+          : 'remove']('cm-active-indent'),
       );
     }
   }
@@ -860,7 +876,9 @@ export default class CustomCommands extends Plugin {
     // Ctrl-n / Ctrl-p -> Down / Up
     if (e.ctrlKey && !e.metaKey && !e.altKey && (e.key === 'n' || e.key === 'p')) {
       e.preventDefault();
-      const key = e.key === 'n' ? 'ArrowDown' : 'ArrowUp';
+      const key = e.key === 'n'
+        ? 'ArrowDown'
+        : 'ArrowUp';
       (active || doc).dispatchEvent(new KeyboardEvent('keydown', {
         key,
         code: key,
@@ -958,7 +976,15 @@ export default class CustomCommands extends Plugin {
     }
     if (type === 'claudian-view') { // Claudian
       pane.querySelector('.claudian-messages-focusable')?.focus();
-    } else if (!['markdown', 'kanban', 'canvas', 'lineage', 'pdf', 'empty', 'bases'].includes(type)) { // sidebars
+    } else if (![
+      'markdown',
+      'kanban',
+      'canvas',
+      'lineage',
+      'pdf',
+      'empty',
+      'bases',
+    ].includes(type)) { // sidebars
       e.preventDefault();
       switch (e.key) {
         case 'h': // navigate to parent
@@ -1143,7 +1169,9 @@ export default class CustomCommands extends Plugin {
         case 'f':
         case 'z': { // navigate, create node, zoom
           if (view.canvas.selection.size === 0) {
-            const node = [...view.canvas.nodes.values()][0];
+            const node = [
+              ...view.canvas.nodes.values(),
+            ][0];
             view.canvas.select(node);
           }
           const map: { [key: string]: string } = {
