@@ -11,16 +11,17 @@
     "dev": "node esbuild.config.js",
     "build": "tsc -noEmit -skipLibCheck && node esbuild.config.js production",
     "version": "node version-bump.js && git add manifest.json versions.json",
-    "lint": "npx eslint ."
+    "lint": "npx eslint .",
+    "upgrade": "ncu -u --peer && npm install"
   },
   "devDependencies": {
     "@antfu/eslint-config": "^10.0.0",
-    "@types/node": "^26.6.6",
-    "@typescript-eslint/eslint-plugin": "^8.73.0",
-    "@typescript-eslint/parser": "^8.73.0",
+    "@types/node": "^26.6.11",
+    "@typescript-eslint/eslint-plugin": "^8.74.0",
+    "@typescript-eslint/parser": "^8.74.0",
     "builtin-modules": "^5.5.0",
     "esbuild": "0.28.2",
-    "eslint": "^10.15.0",
+    "eslint": "^10.16.0",
     "eslint-plugin-format": "^2.0.1",
     "eslint-plugin-prettier": "^5.5.7",
     "obsidian": "^1.14.4",
@@ -28,7 +29,7 @@
     "typescript": "6.0.3"
   },
   "overrides": {
-    "tinypool": "^2.1.2",
-    "katex": "^0.18.2"
+    "katex": "^0.18.2",
+    "tinypool": "^2.1.2"
   }
 }
